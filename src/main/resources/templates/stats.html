@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistics - Task Manager</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <style>
+    body { background-color: #f8f9fa; }
+    .navbar-brand { font-weight: bold; }
+    .card {
+      border: 0;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .section-title { font-weight: 700; }
+    .hint { font-size: 0.875rem; color: #6c757d; }
+    .stat-label { color: #6c757d; font-weight: 600; }
+    .stat-value { font-size: 2rem; font-weight: 700; }
+  </style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <i class="bi bi-check2-square"></i> Task Manager
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="/">All tasks</a></li>
+        <li class="nav-item"><a class="nav-link" href="/stats"><i class="bi bi-bar-chart"></i> Statistics</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/tasks/new"><i class="bi bi-plus-circle"></i> New task</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <div class="row mb-3">
+    <div class="col-12">
+      <h2 class="mb-0"><i class="bi bi-bar-chart"></i> Statistics</h2>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body p-4">
+          <div class="d-flex align-items-center justify-content-between">
+            <div>
+              <div class="stat-label">Average priority</div>
+              <div class="stat-value" th:text="${#numbers.formatDecimal(avgPriority, 1, 2)}">0.00</div>
+              <div class="hint">LOW=1, MEDIUM=2, HIGH=3</div>
+            </div>
+            <div class="fs-1 text-primary">
+              <i class="bi bi-graph-up"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Optional placeholder cards (remove if you do not want them yet) -->
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body p-4">
+          <div class="stat-label">Overdue tasks</div>
+          <div class="stat-value" th:text="${overdueCount}">0</div>
+          <div class="hint">Number of tasks over the deadline</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body p-4">
+          <div class="stat-label">Completion rate</div>
+          <div class="stat-value" th:text="${#numbers.formatDecimal(completionRate * 100, 1, 1)} + '%'">0.0%</div>
+          <div class="hint">Task completion rate in %</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-3">
+    <div class="col-12">
+      <a class="btn btn-outline-secondary" href="/">
+        <i class="bi bi-arrow-left"></i> Back to all tasks
+      </a>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
